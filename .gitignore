@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.mp4
+*.mov
+*.h264
+captures/
+*.bag
+rosbag2_*/
+.DS_Store
