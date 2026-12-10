@@ -18,7 +18,7 @@ Raison du découpage : le nœud `/vision` est lancé avec `/mission` par le mêm
 - Raspberry Pi 5, Camera Module 3 **Wide** (IMX708, 2,75 mm, 102° × 67°), Picamera2.
 - Mode capteur 2304 × 1296 plein champ. Le mode 1536 × 864 natif est recadré au centre : interdit.
 - Mise au point fixe à 0,8 dioptrie. L'autofocus continu déplace la focale : interdit.
-- ArUco `DICT_4X4_50`. Marqueurs de test : carré noir de 38 mm. Marqueurs du règlement : 20 cm.
+- ArUco `DICT_4X4_50`. Marqueurs de test : 6 cases de 38 mm, carré noir de 228 mm (23 cm), `--taille 0.228` (Tom, 10/12). Marqueurs du règlement : 20 cm.
 - Toute modification de ces réglages impose de recalibrer.
 
 ## Arborescence
