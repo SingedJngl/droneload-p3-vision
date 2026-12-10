@@ -18,7 +18,10 @@ Raison du découpage : le nœud `/vision` est lancé avec `/mission` par le mêm
 - Raspberry Pi 5, Camera Module 3 **Wide** (IMX708, 2,75 mm, 102° × 67°), Picamera2.
 - Mode capteur 2304 × 1296 plein champ. Le mode 1536 × 864 natif est recadré au centre : interdit.
 - Mise au point fixe à 0,8 dioptrie. L'autofocus continu déplace la focale : interdit.
-- ArUco `DICT_4X4_50`. Marqueurs de test : carré noir de 38 mm. Marqueurs du règlement : 20 cm.
+- Exposition fixe à 10 ms (10 000 µs). Raison : à 4 ms, l'éclairage à 50 Hz fait varier la luminosité entre images et le gain sature (mesure du 10/12, `mesures/2026-12-10/`).
+- ArUco `DICT_4X4_50`. Marqueurs de test : 6 cases de 38 mm, carré noir de 228 mm (23 cm), `--taille 0.228`. Marqueurs du règlement : 20 cm.
+- Caméra montée à l'avant, objectif à 13 cm devant le centre du drone (Tom, 10/12), pointée vers le sol.
+- Calibration en service : `calibration/2026-12-09/calibration_imx708_2026-12-09.yaml` (à copier sur le Pi et à donner à `--calibration` ou à `fichier_calibration` du nœud `/vision`).
 - Toute modification de ces réglages impose de recalibrer.
 
 ## Arborescence
