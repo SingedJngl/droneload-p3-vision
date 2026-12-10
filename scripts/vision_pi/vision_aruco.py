@@ -11,6 +11,7 @@ trois corrections :
   - mode capteur plein champ 2304 × 1296 imposé, comme pendant la calibration.
 
     python3 vision_aruco.py --calibration ~/calib_imx708/calibration.yaml --taille 0.20
+    python3 vision_aruco.py --calibration ... --taille 0.228                 # ArUco de test
     python3 vision_aruco.py --calibration ... --taille 0.20 --sans-ecran     # en SSH
 """
 
@@ -34,7 +35,8 @@ def main():
     p.add_argument("--taille", type=float, required=True,
                    help="côté du carré NOIR de l'ArUco en m, mesuré à la règle sur l'impression")
     p.add_argument("--dictionnaire", default="DICT_4X4_50")
-    p.add_argument("--exposition-us", type=int, default=4000, help="0 = automatique")
+    p.add_argument("--exposition-us", type=int, default=10000,
+                   help="0 = automatique. 10 ms couvre une période du scintillement à 100 Hz (mesure du 10/12)")
     p.add_argument("--cadence", type=float, default=30.0)
     p.add_argument("--sans-ecran", action="store_true")
     p.add_argument("--toutes", type=int, default=10, help="afficher 1 mesure sur N dans le terminal")

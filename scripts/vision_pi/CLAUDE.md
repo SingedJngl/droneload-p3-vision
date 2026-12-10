@@ -12,6 +12,7 @@ Produire `calibration.yaml` (focale, centre optique, distorsion), valide pour la
 - Champ de la fiche : **102° en horizontal**, 67° en vertical, 120° en diagonale. Le code raisonne sur la largeur : 102°, jamais 120°.
 - **Mode capteur 2304 × 1296** (binning 2 × 2, plein champ), imposé par `raw={"size": (2304, 1296)}`. Le mode natif 1536 × 864 de l'IMX708 est recadré au centre (3072 × 1728 pixels du capteur, 2/3 du champ, ≈ 76° en horizontal) : interdit.
 - Images : 1536 × 864 pour la calibration et pour `/vision`, 2304 × 1296 pour `vision_aruco.py`. Même champ, la focale suit l'échelle (× 1,5).
+- **Exposition fixe à 10 ms** (`--exposition-us 10000`, défaut de `vision_aruco.py`) : à 4 ms, scintillement à 100 Hz et gain saturé (10/12).
 - **Mise au point manuelle fixe à 0,8 dioptrie** (net d'environ 0,6 m à l'infini). L'autofocus continu déplace la focale : interdit.
 - Focale attendue d'après la fiche, en plein champ : ≈ **655 px à 1536 px de large**, ≈ 982 px à 2304 px. Une calibration qui s'écarte de plus de 10 % est suspecte.
 - Changer le mode capteur, la mise au point, le format 16:9 ou démonter la caméra impose de recalibrer.
@@ -27,11 +28,11 @@ Produire `calibration.yaml` (focale, centre optique, distorsion), valide pour la
 ## Mesures fixées par Tom (09/12/2026)
 
 - Damier : **9 × 6 coins intérieurs** (10 × 7 cases), **cases de 34 mm** (défaut de `--cote`).
-- ArUco 0 et 1 de test : **carré noir de 38 mm** (`--taille 0.038`). **À confirmer par Tom** : le 09/12, 38 mm s'est révélé être le côté d'une case ; le carré noir entier mesure 228 mm (`--taille 0.228`), voir `resultats/verification_2026-12-09.md`. Les ArUco du règlement font 20 cm. Le damier et l'ArUco ne se mélangent jamais : le damier calibre la caméra, la taille de l'ArUco donne la distance.
+- ArUco 0 et 1 de test : 6 cases de 38 mm, **carré noir de 228 mm** (23 cm, Tom, 10/12), `--taille 0.228`. 38 mm est le côté d'une case, pas du marqueur. Les ArUco du règlement font 20 cm. Le damier et l'ArUco ne se mélangent jamais : le damier calibre la caméra, la taille de l'ArUco donne la distance.
 
 ## Pièges déjà trouvés
 
-1. **Programme d'Alvaro** : `FOCAL_PX_FULL = 3386`, focale de la Camera Module 3 *standard* (4,74 mm). La Wide vaut ≈ 1 964 px à 4 608 px de large. Il déclarait aussi des ArUco de 10 cm (réels : 38 mm), sans distorsion, avec l'autofocus continu. La touche « c » recalibrait la focale sur un marqueur supposé à 168 cm et de 10 cm : les deux erreurs se compensent sur l'axe seulement.
+1. **Programme d'Alvaro** : `FOCAL_PX_FULL = 3386`, focale de la Camera Module 3 *standard* (4,74 mm). La Wide vaut ≈ 1 964 px à 4 608 px de large. Il déclarait aussi des ArUco de 10 cm (réels : 228 mm), sans distorsion, avec l'autofocus continu. La touche « c » recalibrait la focale sur un marqueur supposé à 168 cm et de 10 cm : les deux erreurs se compensent sur l'axe seulement.
 2. **Damier posé à plat** : sans vues inclinées, focale et distance se compensent. L'erreur de reprojection reste faible, mais fx est fausse (synthétique : 694 et 838 px au lieu de 655). Corrigé : `capturer` exige 15 vues inclinées de plus de 20° ; `calibrer` refuse d'écrire avec moins de 5 vues inclinées ou fx à plus de 10 % de la fiche (`--forcer` pour passer outre, à éviter).
 3. **« Damier non vu » à 1 m** : le pré-test `CALIB_CB_FAST_CHECK` rejetait un damier visible. Corrigé (`findChessboardCornersSB` à demi-résolution). Le damier doit être entier dans l'image et entouré d'une marge blanche.
 4. **102° contre 120°** : 120° est la diagonale.
@@ -61,7 +62,7 @@ ArUco ID 0 lu à ± 1 cm du mètre ruban (constat de Tom, photos à ajouter) à 
 - Validation croisée < 0,5 px.
 - Au moins 5 vues inclinées de plus de 20° (15 visées) et les quatre coins de l'image couverts.
 - fx à moins de 10 % de 655 px (à 1536 px), champ horizontal calculé proche de 102°.
-- Distance au damier à ± 1 % du mètre ruban. Distance à l'ArUco à ± 3 cm de 1,80 m avec un marqueur de 20 cm ; quelques cm de bruit de plus avec 38 mm (≈ 21 px de côté à 1,80 m).
+- Distance au damier à ± 1 % du mètre ruban. Distance à l'ArUco à ± 3 cm de 1,80 m avec un marqueur de 20 cm ; précision comparable avec le marqueur de test de 228 mm.
 
 ## Rapport de fin de projet
 
