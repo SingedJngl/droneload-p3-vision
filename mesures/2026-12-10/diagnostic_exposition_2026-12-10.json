@@ -1,0 +1,82 @@
+{
+  "expo_4000us": {
+    "taux_id0_vision": 0,
+    "taux_id0_defaut": 0,
+    "taux_id0_defaut_pleine_res": 0,
+    "faux_ids_vision": [],
+    "luminosite_moy": 108.3,
+    "luminosite_ecart_type": 6.86,
+    "luminosite_min_max": [
+      92.6,
+      113.9
+    ],
+    "exposition_us": [
+      3981,
+      3981
+    ],
+    "gain": [
+      14.42,
+      16.0
+    ]
+  },
+  "expo_10000us": {
+    "taux_id0_vision": 0,
+    "taux_id0_defaut": 0,
+    "taux_id0_defaut_pleine_res": 0,
+    "faux_ids_vision": [],
+    "luminosite_moy": 113.6,
+    "luminosite_ecart_type": 0.13,
+    "luminosite_min_max": [
+      113.3,
+      114.0
+    ],
+    "exposition_us": [
+      9993,
+      9993
+    ],
+    "gain": [
+      5.57,
+      5.63
+    ]
+  },
+  "expo_20000us": {
+    "taux_id0_vision": 0,
+    "taux_id0_defaut": 0,
+    "taux_id0_defaut_pleine_res": 0,
+    "faux_ids_vision": [],
+    "luminosite_moy": 113.5,
+    "luminosite_ecart_type": 0.16,
+    "luminosite_min_max": [
+      113.3,
+      113.9
+    ],
+    "exposition_us": [
+      19987,
+      19987
+    ],
+    "gain": [
+      2.79,
+      2.79
+    ]
+  },
+  "expo_auto": {
+    "taux_id0_vision": 0,
+    "taux_id0_defaut": 0,
+    "taux_id0_defaut_pleine_res": 0,
+    "faux_ids_vision": [],
+    "luminosite_moy": 113.9,
+    "luminosite_ecart_type": 0.14,
+    "luminosite_min_max": [
+      113.5,
+      114.1
+    ],
+    "exposition_us": [
+      19987,
+      19987
+    ],
+    "gain": [
+      2.79,
+      2.79
+    ]
+  }
+}
