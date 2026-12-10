@@ -1,0 +1,20 @@
+Damier 9×6 coins, cases de 34 mm : trouvé dans 15 images sur 15.
+Couverture de l'image : 42 %
+    · ■ ■ ■ · ·
+    · ■ ■ ■ · ·
+    · ■ ■ ■ · ·
+    · · ■ · · ·
+ATTENTION : un coin de l'image n'a aucun point. La distorsion y sera extrapolée, or c'est là que la recherche voit les ArUco en premier.
+
+| Modèle | Vues gardées | RMS (px) | Validation croisée (px) | fx | Champ H × V |
+|---|---|---|---|---|---|
+| plumb_bob | 14/15 | 0.144 | 0.156 | 639.5 | 101.1° × 68.8° |
+| rational_polynomial | 14/15 | 0.144 | 0.157 | 639.3 | 100.5° × 68.9° |
+| equidistant | 14/15 | 0.150 | 0.159 | 647.5 | 99.1° × 67.9° |
+
+Modèle retenu : plumb_bob (validation croisée 0.156 px).
+  vue rejetée (aberrante) : vue_009.png
+Vues inclinées de plus de 20° : 9/14 (inclinaison max 30°).
+fx = 639.5 px, fiche ≈ 655 px en plein champ (-2 %).
+Écrit : /home/alvaro/calib_imx708_v2/calibration.yaml
+Contrôle visuel (gauche brute, droite redressée) : /home/alvaro/calib_imx708_v2/calibration_controle.jpg

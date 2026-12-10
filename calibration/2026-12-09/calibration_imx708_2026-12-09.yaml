@@ -1,0 +1,33 @@
+# Calibration intrinsèque IMX708 grand angle, générée par calibrer_camera.
+# Ne vaut que pour la résolution, le mode capteur et la mise au point notés plus bas.
+image_width: 1536
+image_height: 864
+camera_name: imx708_wide
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [639.4644792, 0, 745.0409655, 0, 637.8542122, 405.4716485, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.07615165309, 0.1288631183, -0.002626571668, -0.005299373245, -0.05461095216]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [639.4644792, 0, 745.0409655, 0, 0, 637.8542122, 405.4716485, 0, 0, 0, 1, 0]
+droneload:
+  date: "2026-12-09"
+  damier: "9x6 coins, 34.0 mm"
+  vues: 14
+  rms_px: 0.1443
+  validation_croisee_px: 0.156
+  champ_deg: [101.12, 68.83]
+  comparaison: {"plumb_bob": 0.156, "rational_polynomial": 0.1571, "equidistant": 0.1593}
+  capture: {"source": "picamera2", "capteur": "imx708", "mode_capteur": [2304, 1296], "scaler_crop": [16, 24, 4608, 2592], "position_lentille": 0.800000011920929, "largeur": 1536, "hauteur": 864, "date": "2026-12-09T20:49:23"}
+  vues_inclinees: 9
+  ecart_fx_fiche: -0.0234
